@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curso intensivo para Ro</title>
+<meta name="claude:search" content="Página de disculpas con humor en forma de curso: cinco unidades con tarjetas, una balanza interactiva, un examen y vales para canjear. Termina con una pregunta y un certificado. Fondo celeste cuadriculado, con detalles en amarillo y rojo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --papel:#eaf1f8; --linea:#d3e0ee; --hoja:#fff; --tinta:#1c2660; --suave:#4c5788;
+  --marcador:#ffe04a; --rojo:#d92f4f; --verde:#12805f;
+  --texto:"Bricolage Grotesque",system-ui,sans-serif;
+  --mano:"Caveat","Segoe Print","Bradley Hand",cursive;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  font:400 1.125rem/1.55 var(--texto);color:var(--tinta);background-color:var(--papel);
+  background-image:linear-gradient(var(--linea) 1px,transparent 1px),linear-gradient(90deg,var(--linea) 1px,transparent 1px);
+  background-size:28px 28px;overflow-x:hidden;
+}
+main{max-width:860px;margin:auto;padding:0 20px}
+section{padding:72px 0}
+h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,10vw,5.6rem)}
+h2{font-size:clamp(1.9rem,5.5vw,3rem);margin-bottom:14px}
+.unidad{font:600 1.7rem/1 var(--mano);color:var(--rojo);margin-bottom:8px}
+.intro{max-width:56ch;color:var(--suave);margin-bottom:30px}
+mark{color:inherit;background:linear-gradient(transparent 52%,var(--marcador) 52% 92%,transparent 92%)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+
+/* Portada */
+.portada{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px}
+.portada p{max-width:48ch;font-size:1.2rem}
+.boton{display:inline-block;background:var(--tinta);color:#fff;text-decoration:none;font-weight:600;border:0;border-radius:10px;padding:15px 26px}
+.boton:hover{background:#2c3a8a}
+.mano{font:600 1.65rem/1.2 var(--mano);color:var(--rojo)}
+
+/* Unidad 1 */
+.admito{background:var(--hoja);border-radius:12px;padding:clamp(22px,5vw,42px);font-size:clamp(1.2rem,3.4vw,1.5rem);line-height:1.5}
+.admito p+p{margin-top:.9em}
+
+/* Unidad 2 */
+.razones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.razon{min-height:200px;text-align:left;border:2px solid var(--tinta);border-radius:12px;background:var(--hoja);padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:background .25s}
+.razon:hover{background:#f6f9ff}
+.razon b{font-size:1.35rem;line-height:1.15;font-weight:800}
+.razon .detalle{display:none;font-size:1.03rem;line-height:1.45}
+.razon .pista{font-size:.95rem;color:var(--suave)}
+.razon[aria-expanded=true]{background:var(--marcador)}
+.razon[aria-expanded=true] .detalle{display:block}
+.razon[aria-expanded=true] .pista{display:none}
+
+/* Unidad 3 */
+.balanza{width:100%;max-width:620px;display:block;margin:0 auto 10px;overflow:visible}
+.balanza text{font:600 15px var(--texto);fill:var(--tinta);text-anchor:middle}
+.barra,.plato{transform-box:view-box;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+.barra{transform-origin:300px 70px}
+.plato.izq{transform-origin:110px 70px}
+.plato.der{transform-origin:490px 70px}
+.pesas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pesas button{background:var(--hoja);border:2px solid var(--tinta);border-radius:10px;padding:10px 16px;font-weight:600;font-size:1rem}
+.pesas button:hover{background:var(--marcador)}
+.pesas button:disabled{opacity:.45;cursor:default;background:var(--hoja)}
+.lectura{text-align:center;min-height:2.6em;margin-top:18px}
+
+/* Unidad 4 */
+fieldset{border:0;padding:0;margin-bottom:34px;min-width:0}
+legend{font-weight:800;font-size:1.3rem;line-height:1.25;margin-bottom:12px;padding:0}
+.opciones{display:grid;gap:8px}
+.opciones button{text-align:left;background:var(--hoja);border:2px solid transparent;border-radius:10px;padding:13px 16px}
+.opciones button:hover{border-color:var(--tinta)}
+.opciones button[aria-pressed=true]{border-color:var(--verde);background:#e2f5ed;font-weight:600}
+.correccion{min-height:1.4em;margin-top:8px;color:var(--verde)}
+.nota{font-size:1.9rem;min-height:1.3em}
+
+/* Unidad 5 */
+.vales{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.vale{position:relative;overflow:hidden;min-height:138px;text-align:left;background:var(--hoja);border:2px dashed var(--tinta);border-radius:12px;padding:20px 22px}
+.vale:hover{background:#f6f9ff}
+.vale b{display:block;font-size:1.4rem;line-height:1.15;font-weight:800;margin-bottom:6px}
+.vale span{display:block;font-size:1.02rem;line-height:1.4;color:var(--suave)}
+.vale[aria-pressed=true]{background:var(--marcador);border-style:solid}
+.vale[aria-pressed=true] span{color:var(--tinta)}
+.vale .sello{display:none;font:600 1.6rem/1 var(--mano);color:#a8142f;margin-top:10px}
+.vale[aria-pressed=true] .sello{display:block}
+/* Final */
+.final{text-align:center}
+.final .intro{margin-inline:auto}
+.arena{position:relative;height:320px}
+#si{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--e,1));transition:transform .3s;background:var(--verde);color:#fff;border:0;border-radius:14px;padding:18px 30px;font-size:1.3rem;font-weight:800;white-space:nowrap}
+#no{position:absolute;left:50%;top:76%;background:var(--hoja);border:2px solid var(--tinta);border-radius:10px;padding:10px 18px;font-weight:600;white-space:nowrap;transition:left .22s,top .22s}
+#no.rendido{background:var(--verde);border-color:var(--verde);color:#fff}
+.serio{max-width:50ch;margin:22px auto 0;color:var(--suave);font-size:1.02rem}
+.diploma{background:var(--hoja);border:3px double var(--tinta);outline:10px solid var(--marcador);border-radius:4px;padding:clamp(28px,6vw,56px) 22px;margin:30px 10px 10px}
+.diploma h2{margin:6px 0 18px}
+.diploma p{max-width:44ch;margin:0 auto 14px}
+.papelito{position:fixed;top:-20px;width:9px;height:20px;pointer-events:none;z-index:5;animation:caer linear forwards}
+@keyframes caer{to{transform:translate(var(--x),108vh) rotate(var(--g))}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+
+  <header class="portada">
+    <h1>Curso intensivo: <mark>por qué perdonarme</mark></h1>
+    <p>Hola, Ro. Son cinco unidades cortas y un examen. No hace falta saber nada de antes, solo tener unos minutos y un poquito de paciencia conmigo.</p>
+    <a class="boton" href="#u1">Empezar el curso</a>
+  </header>
+
+  <section id="u1">
+    <p class="unidad">Unidad 1</p>
+    <h2>Primero, lo que corresponde</h2>
+    <div class="admito">
+      <p>Me equivoqué.</p>
+      <p>Tenés razón, no tendría que haber publicado eso en el 2024.</p>
+      <p><mark>Perdón, Ro.</mark></p>
+    </div>
+  </section>
+
+  <section>
+    <p class="unidad">Unidad 2</p>
+    <h2>Seis razones para considerar</h2>
+    <p class="intro">Tocá cada una para ver el desarrollo.</p>
+    <div class="razones" id="razones"></div>
+  </section>
+
+  <section>
+    <p class="unidad">Unidad 3</p>
+    <h2>Experimento de física</h2>
+    <p class="intro">De un lado está mi moco, que pesa. Agregá cosas del otro lado y fijate qué pasa.</p>
+    <svg class="balanza" viewBox="0 0 600 330" role="img" aria-label="Balanza con mi moco de un lado y las cosas buenas del otro">
+      <path d="M300 70V300M220 302H380" stroke="#1c2660" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <g class="barra" id="barra">
+        <path d="M110 70H490" stroke="#1c2660" stroke-width="8" stroke-linecap="round"/>
+        <g class="plato izq">
+          <path d="M110 70L40 190M110 70L180 190" stroke="#1c2660" stroke-width="2"/>
+          <rect x="60" y="134" width="100" height="54" rx="6" fill="#d92f4f"/>
+          <text x="110" y="166" style="fill:#fff">Mi moco</text>
+          <path d="M30 192H190" stroke="#1c2660" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <g class="plato der">
+          <path d="M490 70L420 190M490 70L560 190" stroke="#1c2660" stroke-width="2"/>
+          <g id="carga"></g>
+          <path d="M410 192H570" stroke="#1c2660" stroke-width="7" stroke-linecap="round"/>
+        </g>
+      </g>
+      <circle cx="300" cy="70" r="11" fill="#ffe04a" stroke="#1c2660" stroke-width="5"/>
+    </svg>
+    <div class="pesas" id="pesas"></div>
+    <p class="lectura" id="lectura" aria-live="polite">Por ahora gana el moco. Es justo.</p>
+  </section>
+
+  <section>
+    <p class="unidad">Unidad 4</p>
+    <h2>Examen</h2>
+    <p class="intro">Elegí una opción por pregunta. Hay quien dice que está arreglado.</p>
+    <div id="examen"></div>
+    <p class="mano nota" id="nota" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <p class="unidad">Unidad 5</p>
+    <h2>Vales para canjear</h2>
+    <p class="intro">Todo curso serio trae material extra. Tocá el que quieras usar primero.</p>
+    <div class="vales" id="vales"></div>
+    <p class="lectura" id="canje" aria-live="polite"></p>
+  </section>
+
+  <section class="final" id="final">
+    <div id="pregunta">
+      <h2>Entonces, Ro, ¿me perdonás?</h2>
+      <p class="intro">Respondé con total libertad. Los dos botones funcionan perfecto.</p>
+      <div class="arena" id="arena">
+        <button id="si">Sí, te perdono</button>
+        <button id="no">No</button>
+      </div>
+      <p class="serio">Ahora en serio: el botón es un chiste, el perdón no. Si necesitás tiempo o querés hablarlo, también está bien.</p>
+    </div>
+    <div class="diploma" id="diploma" tabindex="-1" hidden>
+      <p class="mano">Curso aprobado</p>
+      <h2>Certificado de perdón</h2>
+      <p>Otorgado por <b>Ro</b> el <span id="fecha"></span>, después de cinco unidades, un experimento y un examen dudoso.</p>
+      <p>Vale por este moco. No es acumulable ni transferible.</p>
+      <p class="mano">Gracias, de verdad. Sacale captura y mandámela.</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ============ TEXTOS PARA EDITAR ============ */
+const RAZONES = [
+  ["Te hago páginas como nadie te las haría", "Podía mandar un «perdón» por mensaje. Preferí hacer un curso con unidades, una balanza y un examen."],
+  ["No vengo a ganar la discusión", "Vos siempre tenés razón."],
+  ["Tu enojo tiene sentido", "Tendría que haber pensado en que vos ibas a aparecer en mi vida y no publicar eso."],
+  ["Te quiero mucho", "Sos genial enojada."],
+  ["Yo sé que no te podés enojar conmigo", "No podés, simplemente."],
+  ["Sos hermosa", "Por si hoy no te lo dije."]
+];
+const PESAS = ["Las risas", "Las charlas", "Los planes", "El helado", "Tu compañía"];
+const EXAMEN = [
+  ["Alguien se equivoca, lo admite y te hace una página. ¿Qué corresponde?",
+    [["Perdonar", "Bieeen, me parece perfecto."],
+     ["Perdonar, pero hacerse de rogar un rato", "Joya, no me molesta."],
+     ["Pedir un helado y después perdonar", "Me parece justo, sisi."]]],
+  ["¿Qué demostró la balanza de la Unidad 3?",
+    [["Que lo bueno pesa más", "Viste jajajaja"],
+     ["Que estaba arreglada", "También, pero fue lindo."]]],
+  ["Si Ro perdona, ¿qué se lleva?",
+    [["Un abrazo largo", "Obvio, te daría 10000000."],
+     ["Un regalo sorpresa", "De todos modos te lo voy a dar igual."],
+     ["Todas las anteriores", "Era obvio ajjaja"]]]
+];
+const NOTA = "Nota final: 10. teamooo";
+const VALES = [
+  ["Vale por un helado", "Los gustos los elegís vos. Yo no opino."],
+  ["Vale por elegir la peli", "Sin quejas de mi parte, aunque dure tres horas."],
+  ["Vale de oro", "Vos decidís para qué."],
+  ["Vale por un \"tenías razón\"", "Osea, siempre tenés razón, pero por las dudas."]
+];
+const RESPUESTAS_NO = ["¿Segura?", "Pensalo bien", "Repasá la Unidad 3", "Casi lo tocás", "Me estoy cansando", "Bueno, sí"];
+/* ============================================ */
+
+const $ = id => document.getElementById(id);
+const nuevo = (tag, texto, clase) => {
+  const e = document.createElement(tag);
+  if (texto) e.textContent = texto;
+  if (clase) e.className = clase;
+  return e;
+};
+
+// Unidad 2
+RAZONES.forEach(([titulo, detalle]) => {
+  const b = nuevo("button", "", "razon");
+  b.setAttribute("aria-expanded", "false");
+  b.append(nuevo("b", titulo), nuevo("span", detalle, "detalle"), nuevo("span", "Ver desarrollo", "pista"));
+  b.onclick = () => b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true");
+  $("razones").append(b);
+});
+
+// Unidad 3
+let puestas = 0;
+function inclinar() {
+  const avance = puestas / PESAS.length;
+  const angulo = -14 + 28 * avance;
+  $("barra").style.transform = `rotate(${angulo}deg)`;
+  document.querySelectorAll(".plato").forEach(p => p.style.transform = `rotate(${-angulo}deg)`);
+}
+PESAS.forEach(nombre => {
+  const b = nuevo("button", nombre);
+  b.onclick = () => {
+    b.disabled = true;
+    const alto = 23, y = 188 - alto * (puestas + 1);
+    const ns = "http://www.w3.org/2000/svg";
+    const r = document.createElementNS(ns, "rect");
+    Object.entries({x: 424, y, width: 132, height: alto - 2, rx: 4, fill: "#ffe04a"}).forEach(([k, v]) => r.setAttribute(k, v));
+    const t = document.createElementNS(ns, "text");
+    t.setAttribute("x", 490); t.setAttribute("y", y + 16); t.textContent = nombre;
+    $("carga").append(r, t);
+    puestas++;
+    inclinar();
+    const p = puestas / PESAS.length;
+    $("lectura").textContent = p === 1 ? "Resultado: lo bueno pesa más. El moco sigue ahí, pero no define todo."
+      : p > .5 ? "Ya se dio vuelta. Seguí, por rigor científico."
+      : "Se está moviendo. Agregá otra.";
+  };
+  $("pesas").append(b);
+});
+inclinar();
+
+// Unidad 4
+const respondidas = new Set();
+EXAMEN.forEach(([pregunta, opciones], i) => {
+  const f = nuevo("fieldset"), caja = nuevo("div", "", "opciones"), c = nuevo("p", "", "correccion");
+  c.setAttribute("aria-live", "polite");
+  opciones.forEach(([texto, devolucion]) => {
+    const b = nuevo("button", texto);
+    b.setAttribute("aria-pressed", "false");
+    b.onclick = () => {
+      caja.querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", o === b));
+      c.textContent = devolucion;
+      respondidas.add(i);
+      if (respondidas.size === EXAMEN.length) $("nota").textContent = NOTA;
+    };
+    caja.append(b);
+  });
+  f.append(nuevo("legend", `${i + 1}. ${pregunta}`), caja, c);
+  $("examen").append(f);
+});
+
+// Unidad 5
+VALES.forEach(([titulo, detalle]) => {
+  const b = nuevo("button", "", "vale");
+  b.setAttribute("aria-pressed", "false");
+  b.append(nuevo("b", titulo), nuevo("span", detalle), nuevo("i", "Este primero", "sello"));
+  b.onclick = () => {
+    $("vales").querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", o === b));
+    $("canje").textContent = "Anotado. Los otros tres siguen valiendo.";
+  };
+  $("vales").append(b);
+});
+
+// Final: el "No" se escapa y termina rindiéndose
+const no = $("no"), arena = $("arena");
+const LUGARES = [[.08, .04], [.92, .92], [.9, .05], [.06, .9], [.5, .02], [.5, .95]];
+let intentos = 0, ultimo = 0;
+function ubicar([x, y]) {
+  no.style.left = (arena.clientWidth - no.offsetWidth) * x + "px";
+  no.style.top = (arena.clientHeight - no.offsetHeight) * y + "px";
+}
+function escapar() {
+  if (intentos >= RESPUESTAS_NO.length || Date.now() - ultimo < 250) return;
+  ultimo = Date.now();
+  no.textContent = RESPUESTAS_NO[intentos];
+  ubicar(LUGARES[intentos % LUGARES.length]);
+  intentos++;
+  $("si").style.setProperty("--e", 1 + intentos * .05);
+  if (intentos === RESPUESTAS_NO.length) no.classList.add("rendido");
+}
+no.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") escapar(); });
+no.addEventListener("click", () => {
+  if (intentos >= RESPUESTAS_NO.length && Date.now() - ultimo > 250) perdonar(); else escapar();
+});
+ubicar([.5, .92]);
+document.fonts?.ready.then(() => { if (!intentos) ubicar([.5, .92]); });
+addEventListener("resize", () => ubicar(intentos ? LUGARES[(intentos - 1) % LUGARES.length] : [.5, .92]));
+
+function perdonar() {
+  $("pregunta").hidden = true;
+  $("diploma").hidden = false;
+  $("fecha").textContent = new Date().toLocaleDateString("es", {day: "numeric", month: "long", year: "numeric"});
+  $("diploma").focus({preventScroll: true});
+  $("diploma").scrollIntoView({block: "center"});
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  for (let i = 0; i < 70; i++) {
+    const p = nuevo("i", "", "papelito");
+    p.style.cssText = `left:${Math.random() * 100}vw;background:${["#ffe04a", "#d92f4f", "#12805f", "#1c2660"][i % 4]};--x:${Math.random() * 160 - 80}px;--g:${Math.random() * 1000}deg;animation-duration:${2 + Math.random() * 2.5}s;animation-delay:${Math.random()}s`;
+    p.onanimationend = () => p.remove();
+    document.body.append(p);
+  }
+}
+$("si").onclick = perdonar;
+</script>
+</body>
+</html>
